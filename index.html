@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1015">
+  <title>المكتبة الذكية المحلية — فهرسة وبحث محلي لمستنداتك مع ChatGPT</title>
+  <meta name="description" content="تطبيق Windows محلي لفهرسة ملفات PDF وWord وPowerPoint وExcel والنص، والبحث فيها بسرعة عالية مع مراجع موثّقة عبر ChatGPT Work وCodex، دون مفتاح API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1015;
+      --surface: #121a22;
+      --surface-2: #17212b;
+      --border: #23313d;
+      --border-soft: #1b2731;
+      --text: #eef3f6;
+      --muted: #9eb0bd;
+      --muted-2: #768896;
+      --accent: #34c792;
+      --accent-hover: #49d5a2;
+      --accent-soft: rgba(52, 199, 146, 0.12);
+      --amber: #eab65f;
+      --amber-soft: rgba(234, 182, 95, 0.12);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(52, 199, 146, 0.14), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(105, 170, 247, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 21, 0.82);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #56deb0, #24ae7c);
+      color: #06251a;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 8px 20px rgba(52, 199, 146, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(52, 199, 146, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      transition: .16s ease;
+    }
+    .nav-cta:hover { background: var(--accent); color: #06251a; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 199, 146, 0.3);
+      background: var(--accent-soft);
+      color: #b7ead7;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .badge i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(52, 199, 146, 0.22);
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 780px;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.4px;
+    }
+    h1 span {
+      background: linear-gradient(120deg, #5be4b4, #34c792);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin: 0 auto 32px;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 26px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06251a;
+      box-shadow: 0 12px 32px rgba(52, 199, 146, 0.28);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--surface-2); border-color: #354655; }
+    .download-meta {
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+    .download-meta code {
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font: 12px Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* App Preview Mockup */
+    .preview-wrap {
+      margin: 44px auto 0;
+      max-width: 920px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: right;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      background: #0e141a;
+    }
+    .preview-tabs { display: flex; gap: 8px; }
+    .pill-tab {
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .pill-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #b7ead7;
+      background: rgba(52, 199, 146, 0.08);
+      border: 1px solid rgba(52, 199, 146, 0.28);
+    }
+    .pill-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .preview-body { padding: 18px 20px 22px; }
+    .preview-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-2);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .preview-table th {
+      text-align: right;
+      padding: 9px 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .preview-table td {
+      padding: 11px 12px;
+      border-top: 1px solid var(--border-soft);
+      color: #d4dde2;
+    }
+    .check-box {
+      display: inline-grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #06251a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .fmt { color: var(--muted); font-size: 12px; }
+
+    /* Sections */
+    section.block { padding: 56px 0; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { margin: 0 0 10px; font-size: clamp(22px, 3.2vw, 30px); }
+    .section-head p { margin: 0 auto; max-width: 560px; color: var(--muted); font-size: 15px; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      transition: border-color .16s ease, transform .16s ease;
+    }
+    .card:hover { border-color: rgba(52, 199, 146, 0.35); transform: translateY(-2px); }
+    .card-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .step-card code {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      color: var(--accent);
+      font: 12px Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Info Box */
+    .notice-box {
+      padding: 22px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(234, 182, 95, 0.25);
+      background: linear-gradient(120deg, rgba(234, 182, 95, 0.08), var(--surface) 65%);
+    }
+    .notice-box h3 { margin: 0 0 10px; color: var(--amber); font-size: 16px; }
+    .notice-box ul { margin: 0; padding-right: 20px; color: var(--muted); font-size: 14px; }
+    .notice-box li { margin-bottom: 6px; }
+
+    .sha-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sha-box code {
+      display: block;
+      margin-top: 6px;
+      font: 12px Consolas, monospace;
+      color: #c8d5de;
+      direction: ltr;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--muted-2);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .grid-4, .steps { grid-template-columns: 1fr; }
+      .preview-table th:nth-child(3), .preview-table td:nth-child(3),
+      .preview-table th:nth-child(4), .preview-table td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">م</span>
+        <span>المكتبة الذكية</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">المزايا</a>
+        <a href="#how-it-works">طريقة التثبيت</a>
+        <a href="#privacy">الخصوصية والمتطلبات</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/SaudiAI/smart-library-app/releases/latest/download/SmartLibrary-Setup-0.2.6.exe">
+        تحميل لـ Windows
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge"><i></i> الإصدار 0.2.6 لنظام Windows — جاهز للتثبيت المباشر</div>
+      <h1>ابحث في <span>مكتبة مستنداتك المحلية</span> ودردش معها عبر ChatGPT بدقة المراجع</h1>
+      <p class="hero-sub">
+        تطبيق Windows محلي يفهرس ملفات <strong>PDF وWord وPowerPoint وExcel والنص</strong> على جهازك،
+        ويربطها مباشرة بتطبيق ChatGPT المكتبي (وضع Work) وCodex مع إحالة دقيقة لكل ملف وصفحة — دون مفتاح API ودون رفع مكتبتك سحابيًا.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/SaudiAI/smart-library-app/releases/latest/download/SmartLibrary-Setup-0.2.6.exe">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تحميل المكتبة الذكية (v0.2.6)</span>
+        </a>
+        <a class="btn btn-ghost" href="#how-it-works">خطوات التثبيت والربط</a>
+      </div>
+      <div class="download-meta">
+        مثبّت Windows 64-bit كامل · الحجم <strong>59.3 MB</strong> · لا يتطلب تثبيت Python · <code>SmartLibrary-Setup-0.2.6.exe</code>
+      </div>
+
+      <div class="preview-wrap" aria-hidden="true">
+        <div class="preview-bar">
+          <div class="preview-tabs">
+            <span class="pill-tab active">المكتبة</span>
+            <span class="pill-tab">المجلدات</span>
+          </div>
+          <span class="pill-status"><i></i> اتصال ChatGPT جاهز</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-search">🔍 ابحث باسم الملف أو داخل محتوى مئات المستندات في أجزاء من الثانية…</div>
+          <table class="preview-table">
+            <thead>
+              <tr>
+                <th style="width:76px">في البحث</th>
+                <th>الاسم</th>
+                <th>المجلد</th>
+                <th>النوع</th>
+                <th style="text-align:left">الحجم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="check-box">✓</span></td>
+                <td>دليل إدارة المعرفة المؤسسية</td>
+                <td class="fmt">الأبحاث</td>
+                <td class="fmt">PDF</td>
+                <td class="fmt" dir="ltr" style="text-align:left">4.2 MB</td>
+              </tr>
+              <tr>
+                <td><span class="check-box">✓</span></td>
+                <td>تقرير الأداء السنوي</td>
+                <td class="fmt">التقارير</td>
+                <td class="fmt">Word</td>
+                <td class="fmt" dir="ltr" style="text-align:left">1.8 MB</td>
+              </tr>
+              <tr>
+                <td><span class="check-box">✓</span></td>
+                <td>عرض خطة التحول الرقمي</td>
+                <td class="fmt">العروض</td>
+                <td class="fmt">PowerPoint</td>
+                <td class="fmt" dir="ltr" style="text-align:left">6.5 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="section-head">
+        <h2>مصمّم للسرعة والدقة وراحة البال</h2>
+        <p>كل أداة في التطبيق مبنية لخدمة القراءة والبحث الموثّق في المستندات العربية والإنجليزية.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>خصوصية محلية كاملة</h3>
+          <p>تبقى مستنداتك وقاعدة الفهرس على جهازك فقط. ملفاتك الأصلية للقراءة فقط ولا يُعدَّل أو يُحذف أي ملف، ولا تُرفع المكتبة سحابيًا.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>بحث عربي فائق السرعة</h3>
+          <p>يوحّد الهمزات والأرقام والتشكيل تلقائيًا، ويدعم البحث بالعبارات الحرفية والمرشحات والتحكم الدقيق في المجلدات والملفات المشمولة.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>تحسين OCR والتحقق البصري</h3>
+          <p>يحسّن الصفحات الممسوحة ضوئيًا تلقائيًا عبر Windows OCR، ويتيح فتح صورة الصفحة الأصلية للتحقق قبل الاقتباس الحرفي.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>ربط مباشر مع ChatGPT Work وCodex</h3>
+          <p>أدوات MCP للقراءة والبحث فقط؛ اسأل ChatGPT عن أي معلومة في ملفاتك فيعيد لك الإجابة موثّقة باسم المستند ورقم الصفحة.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="how-it-works">
+      <div class="section-head">
+        <h2>3 خطوات فقط للبدء</h2>
+        <p>تثبيت مباشر كأي برنامج Windows دون إعدادات معقدة.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">١</span>
+          <h3>ثبّت التطبيق</h3>
+          <p>حمّل وشغّل <code>SmartLibrary-Setup-0.2.6.exe</code> واتبع معالج التثبيت السريع. سيُنشئ أيقونة على سطح المكتب ويجهّز إضافة ChatGPT تلقائيًا.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">٢</span>
+          <h3>أضف مجلداتك</h3>
+          <p>افتح <strong>المكتبة الذكية</strong>، أضف المجلدات التي تحتوي مستنداتك، واضغط زر التحديث ليبدأ الفهرسة التلقائية والمراقبة.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">٣</span>
+          <h3>فعّل الإضافة وابدأ الدردشة</h3>
+          <p>في تطبيق <strong>ChatGPT المكتبي</strong> (من <strong>Plugins</strong> لأول مرة فقط)، ثبّت <code>smart-library-local</code> ثم اخترها في محادثة <strong>Work</strong> محلية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="privacy">
+      <div class="notice-box">
+        <h3>ملاحظات مهمة قبل التثبيت</h3>
+        <ul>
+          <li>يعمل التطبيق على <strong>Windows 10 / 11 (64-bit)</strong> ولا يحتاج تثبيت Python أو مفتاح API.</li>
+          <li>قد يعرض Windows رسالة الحماية <strong>SmartScreen</strong> في أول تشغيل لعدم وجود توقيع رقمي مدفوع؛ اضغط <strong>مزيد من المعلومات (More info)</strong> ثم <strong>التشغيل على أي حال (Run anyway)</strong>.</li>
+          <li>عند استخدام أدوات المكتبة من داخل ChatGPT، يُمرَّر المقطع أو صورة الصفحة التي تطلبها الأداة إلى جلسة المحادثة فقط؛ لا تُرفع المكتبة كاملة تلقائيًا.</li>
+          <li>التحديثات المستقبلية تُثبَّت فوق النسخة الحالية مباشرة دون فقدان مكتبتك أو فهرسك.</li>
+        </ul>
+      </div>
+      <div class="sha-box">
+        بصمة التحقق من سلامة ملف التثبيت (SHA-256 لـ <strong>SmartLibrary-Setup-0.2.6.exe</strong>):
+        <code>0c8e9b4de7c0cd4345ab7ca2e557afba0c7412db2bba3d13d32ce17da729799d</code>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      المكتبة الذكية المحلية · الإصدار 0.2.6 · جميع الحقوق محفوظة
+    </div>
+  </footer>
+</body>
+</html>
