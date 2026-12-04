@@ -9,7 +9,7 @@
 
 ### بصمة التحقق (SHA-256)
 ```text
-a9a86bd4d5c64f7bd24419418b541dfed367c6d75aca84c67c7134cfe0d23665  SmartLibrary-Setup-0.2.12.exe
+7b5d8b048818576c1d056585923c4c7e962c647923657715c30b92dc21cccd87  SmartLibrary-Setup-0.2.12.exe
 ```
 
 ## خطوات التثبيت السريعة
