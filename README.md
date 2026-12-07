@@ -5,14 +5,14 @@
 ## التحميل المباشر
 
 - **[صفحة التطبيق والتحميل](https://saudiai.github.io/smart-library-app/)**
-- **[تحميل مثبّت Windows (الإصدار 0.2.16 — 59.3 MB)](https://github.com/SaudiAI/smart-library-app/releases/latest/download/SmartLibrary-Setup-0.2.16.exe)**
+- **[تحميل مثبّت Windows (الإصدار 0.2.17 — 59.3 MB)](https://github.com/SaudiAI/smart-library-app/releases/latest/download/SmartLibrary-Setup-0.2.17.exe)**
 
 ### بصمة التحقق (SHA-256)
 ```text
-9bb72275b8afb0f85e71db12b3ecb9189dc64b7ee97e03825e3ac5619f872447  SmartLibrary-Setup-0.2.16.exe
+68115720e2aca01791b132c123489c63ec6f403b040597f198133ccbf0463b02  SmartLibrary-Setup-0.2.17.exe
 ```
 
 ## خطوات التثبيت السريعة
-1. حمّل وشغّل `SmartLibrary-Setup-0.2.16.exe` (لا يتطلب تثبيت Python).
+1. حمّل وشغّل `SmartLibrary-Setup-0.2.17.exe` (لا يتطلب تثبيت Python).
 2. افتح **المكتبة الذكية** وأضف مجلدات مستنداتك ثم اضغط زر التحديث.
 3. في تطبيق **ChatGPT المكتبي**، افتح **Plugins** وثبّت إضافة `smart-library-local` (مرة واحدة فقط)، ثم اخترها في محادثة **Work** محلية.
